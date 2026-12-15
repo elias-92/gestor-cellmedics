@@ -13,26 +13,20 @@ export async function NavbarServer() {
 
   let userName = user.email?.split('@')[0] || 'Usuario'
   let userRole = 'tecnico'
-  let localNombre = 'CELLMEDICS'
 
-  const [{ data: tecnico }, { data: config }] = await Promise.all([
-    supabase.from('tecnicos').select('nombre, rol').eq('user_id', user.id).maybeSingle(),
-    supabase.from('configuracion').select('local_nombre').eq('id', 1).maybeSingle()
+  const [{ data: tecnico }] = await Promise.all([
+    supabase.from('tecnicos').select('nombre, rol').eq('user_id', user.id).maybeSingle()
   ])
 
   if (tecnico) {
     userName = tecnico.nombre
     userRole = tecnico.rol
   }
-  if (config?.local_nombre) {
-    localNombre = config.local_nombre
-  }
 
   return (
     <AppNavbar
       userName={userName}
       userRole={userRole}
-      localNombre={localNombre}
     />
   )
 }
